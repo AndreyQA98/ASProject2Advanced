@@ -66,8 +66,6 @@ class APIClient:
             self.session.headers.update({'Authorization': f'Bearer {token}'})
 
     def get_booking_by_id(self, booking_id):
-        with allure.step('Obtaining the ID of the created order'):
-            booking_id = 1
         with allure.step('Getting a booking by id'):
             url = f'{self.base_url}{Endpoints.BOOKING_ENDPOINT}{booking_id}'
             response = self.session.get(url)
